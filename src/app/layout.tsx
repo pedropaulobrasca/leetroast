@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
+import { TRPCProvider } from "@/trpc/client";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -28,7 +29,7 @@ export default function RootLayout({
 			<body
 				className={`${jetbrainsMono.variable} ${ibmPlexMono.variable} font-mono bg-bg-page text-text-primary`}
 			>
-				{children}
+				<TRPCProvider>{children}</TRPCProvider>
 			</body>
 		</html>
 	);

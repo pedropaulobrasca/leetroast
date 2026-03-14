@@ -8,12 +8,19 @@
 - Biome for linting/formatting (tabs, double quotes)
 - Shiki (Vesper theme) for syntax highlighting
 - base-ui for headless interactive primitives
+- tRPC v11 + TanStack React Query v5 (API layer)
+- Drizzle ORM + PostgreSQL (database)
+- Zod v4 (validation)
 
 ## Project Structure
 
 - `src/app/` — Pages (Server Components by default)
 - `src/components/` — Reusable UI components
 - `src/app/globals.css` — Design tokens via `@theme inline`
+- `src/trpc/` — tRPC setup (init, client, server, routers)
+- `src/trpc/routers/` — tRPC routers (one per domain)
+- `src/app/api/trpc/[...trpc]/` — tRPC route handler
+- `src/db/` — Drizzle schema and DB client
 
 ## Versions
 
@@ -27,6 +34,16 @@ Always use the latest stable versions of packages, tools, and Docker images. Use
 - **No arbitrary Tailwind values**: Define tokens in `@theme inline`, use native spacing scale
 - **`"use client"` only when needed**: Hooks, browser APIs, interactivity
 - **Server Components for Shiki**: `CodeBlock.Code` is async, rendered server-side
+
+## tRPC Patterns
+
+- **All API logic goes in tRPC routers** — no server actions, no standalone API routes
+- **One router per domain** in `src/trpc/routers/` (e.g., `submission.ts`), merged in `_app.ts`
+- **Server Components** use the server caller (`src/trpc/server.ts`) to call procedures directly
+- **Client Components** use hooks from `src/trpc/client.tsx` (e.g., `trpc.submission.submit.useMutation()`)
+- **Wrap pages with `<HydrateClient>`** when prefetching data for client components
+- **Validate all inputs with Zod v4** — import from `zod/v4`
+- **Context provides `db`** — access Drizzle via `ctx.db` in procedures, never import `db` directly in routers
 
 ## Commands
 
