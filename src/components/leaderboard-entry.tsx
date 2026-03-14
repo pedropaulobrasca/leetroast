@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 function getScoreColor(score: number): string {
 	if (score <= 3) return "text-accent-red";
 	if (score <= 6) return "text-accent-amber";
@@ -13,11 +15,13 @@ function Root({ children }: { children: React.ReactNode }) {
 }
 
 function Header({
+	id,
 	rank,
 	score,
 	language,
 	lineCount,
 }: {
+	id: string;
 	rank: number;
 	score: number;
 	language: string;
@@ -40,6 +44,12 @@ function Header({
 			<div className="flex items-center gap-3">
 				<span className="text-xs text-text-secondary">{language}</span>
 				<span className="text-xs text-text-tertiary">{lineCount} lines</span>
+				<Link
+					href={`/results/${id}`}
+					className="text-xs text-text-tertiary hover:text-accent-green transition-colors"
+				>
+					view analysis {">>"}
+				</Link>
 			</div>
 		</div>
 	);

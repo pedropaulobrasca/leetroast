@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
-import { TRPCProvider } from "@/trpc/client";
+import { Suspense } from "react";
+import { NavBar } from "@/components/navbar";
+import { TRPCReactProvider } from "@/trpc/client";
 import "./globals.css";
 
 const jetbrainsMono = JetBrains_Mono({
@@ -16,7 +18,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
 	title: "LeetRoast",
-	description: "LeetRoast",
+	description: "Paste your code. Get roasted.",
 };
 
 export default function RootLayout({
@@ -27,9 +29,18 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${jetbrainsMono.variable} ${ibmPlexMono.variable} font-mono bg-bg-page text-text-primary`}
+				className={`${jetbrainsMono.variable} ${ibmPlexMono.variable} font-mono antialiased bg-bg-page text-text-primary`}
 			>
-				<TRPCProvider>{children}</TRPCProvider>
+				<Suspense>
+					<TRPCReactProvider>
+						<NavBar.Root>
+							<NavBar.Logo />
+							<NavBar.Spacer />
+							<NavBar.Link href="/leaderboard">leaderboard</NavBar.Link>
+						</NavBar.Root>
+						{children}
+					</TRPCReactProvider>
+				</Suspense>
 			</body>
 		</html>
 	);

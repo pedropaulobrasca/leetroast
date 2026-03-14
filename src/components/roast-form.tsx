@@ -1,8 +1,9 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { trpc } from "@/trpc/client";
+import { useTRPC } from "@/trpc/client";
 import { Button } from "./button";
 import { CodeInput } from "./code-input";
 import { Toggle } from "./toggle";
@@ -46,18 +47,21 @@ export function RoastForm() {
 	const [roastMode, setRoastMode] = useState(true);
 	const loading = useRotatingMessage(LOADING_MESSAGES);
 
-	const submit = trpc.submission.submit.useMutation({
-		onMutate() {
-			loading.start();
-		},
-		onSuccess(data) {
-			loading.stop();
-			router.push(`/results/${data.id}`);
-		},
-		onError() {
-			loading.stop();
-		},
-	});
+	const trpc = useTRPC();
+	const submit = useMutation(
+		trpc.submission.submit.mutationOptions({
+			onMutate() {
+				loading.start();
+			},
+			onSuccess(data) {
+				loading.stop();
+				router.push(`/results/${data.id}`);
+			},
+			onError() {
+				loading.stop();
+			},
+		}),
+	);
 
 	function handleSubmit() {
 		submit.mutate({ code, language, roastMode });

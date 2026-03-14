@@ -46,6 +46,20 @@ function normalizeLanguage(
 }
 
 export const submissionRouter = router({
+	getStats: publicProcedure.query(async ({ ctx }) => {
+		const statsRows = await ctx.db
+			.select({
+				total: count(),
+				avg: avg(submissions.score),
+			})
+			.from(submissions);
+
+		return {
+			totalSubmissions: statsRows[0]?.total ?? 0,
+			avgScore: Number(statsRows[0]?.avg ?? 0),
+		};
+	}),
+
 	submit: publicProcedure
 		.input(
 			z.object({
@@ -134,37 +148,26 @@ Respond with ONLY the JSON object:`,
 
 	leaderboard: publicProcedure
 		.input(
-			z
-				.object({
-					limit: z.number().min(1).max(50).default(10),
-					offset: z.number().min(0).default(0),
-				})
-				.optional(),
+			z.object({
+				limit: z.number().min(1).max(50).default(10),
+			}),
 		)
 		.query(async ({ input, ctx }) => {
-			const limit = input?.limit ?? 10;
-			const offset = input?.offset ?? 0;
-
-			const entries = await ctx.db
-				.select()
-				.from(submissions)
-				.orderBy(asc(submissions.score))
-				.limit(limit)
-				.offset(offset);
-
-			const statsRows = await ctx.db
-				.select({
-					total: count(),
-					avg: avg(submissions.score),
-				})
-				.from(submissions);
+			const [entries, [{ total }]] = await Promise.all([
+				ctx.db
+					.select()
+					.from(submissions)
+					.orderBy(asc(submissions.score))
+					.limit(input.limit),
+				ctx.db.select({ total: count() }).from(submissions),
+			]);
 
 			return {
-				entries,
-				stats: {
-					totalSubmissions: statsRows[0]?.total ?? 0,
-					avgScore: Number(statsRows[0]?.avg ?? 0),
-				},
+				entries: entries.map((entry, index) => ({
+					...entry,
+					rank: index + 1,
+				})),
+				totalCount: total,
 			};
 		}),
 });

@@ -1,7 +1,5 @@
-import { eq } from "drizzle-orm";
 import { ImageResponse } from "next/og";
-import { db } from "@/db/index";
-import { submissions } from "@/db/schema";
+import { caller } from "@/trpc/server";
 
 export const alt = "LeetRoast Score";
 export const size = { width: 1200, height: 630 };
@@ -27,13 +25,7 @@ export default async function OGImage({
 	params: Promise<{ id: string }>;
 }) {
 	const { id } = await params;
-	const rows = await db
-		.select()
-		.from(submissions)
-		.where(eq(submissions.id, id))
-		.limit(1);
-
-	const submission = rows[0];
+	const submission = await caller.submission.getById({ id });
 
 	if (!submission) {
 		return new ImageResponse(
