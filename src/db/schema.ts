@@ -43,19 +43,21 @@ export const submissions = pgTable(
 		verdict: verdictEnum().notNull(),
 		roastQuote: text("roast_quote").notNull(),
 		roastMode: boolean("roast_mode").notNull().default(false),
-		issues: jsonb().$type<
-			{
-				severity: "critical" | "warning" | "good";
-				title: string;
-				description: string;
-			}[]
-		>(),
-		suggestedFix: jsonb("suggested_fix").$type<
-			{
-				type: "context" | "added" | "removed";
-				code: string;
-			}[]
-		>(),
+		issues:
+			jsonb().$type<
+				{
+					severity: "critical" | "warning" | "good";
+					title: string;
+					description: string;
+				}[]
+			>(),
+		suggestedFix:
+			jsonb("suggested_fix").$type<
+				{
+					type: "context" | "added" | "removed";
+					code: string;
+				}[]
+			>(),
 		createdAt: timestamp("created_at").notNull().defaultNow(),
 	},
 	(table) => [
