@@ -7,11 +7,12 @@ import { Toggle } from "./toggle";
 
 export function RoastForm() {
 	const [code, setCode] = useState("");
+	const [_language, setLanguage] = useState("javascript");
 
 	return (
 		<>
 			<div className="w-full max-w-195">
-				<CodeInput onChange={setCode} />
+				<CodeInput onChange={setCode} onLanguageChange={setLanguage} />
 			</div>
 
 			<div className="flex items-center justify-between w-full max-w-195">

@@ -15,6 +15,10 @@
 - `src/components/` — Reusable UI components
 - `src/app/globals.css` — Design tokens via `@theme inline`
 
+## Versions
+
+Always use the latest stable versions of packages, tools, and Docker images. Use context7 MCP to check documentation when in doubt.
+
 ## Patterns
 
 - **Composition over props**: Complex components use dot notation (e.g., `NavBar.Root`, `NavBar.Logo`, `NavBar.Link`)
@@ -31,6 +35,16 @@
 - `npm run lint` — Biome check
 - `npm run lint:fix` — Biome auto-fix
 - `npm run format` — Biome format
+
+## Specs
+
+Specification files in `specs/` must be written in **pt-BR** (Brazilian Portuguese).
+
+## Screenshots
+
+When the user asks to see the latest screenshot, the path is:
+`/mnt/c/Users/Peter/Pictures/Screenshots/`
+Use `ls -t` to find the most recent file.
 
 ## Commits
 
