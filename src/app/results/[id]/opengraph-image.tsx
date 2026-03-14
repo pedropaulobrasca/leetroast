@@ -1,11 +1,64 @@
+import { eq } from "drizzle-orm";
 import { ImageResponse } from "next/og";
+import { db } from "@/db/index";
+import { submissions } from "@/db/schema";
 
-export const runtime = "edge";
 export const alt = "LeetRoast Score";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OGImage() {
+const VERDICT_COLORS: Record<string, string> = {
+	needs_serious_help: "#EF4444",
+	bad: "#EF4444",
+	mediocre: "#F59E0B",
+	decent: "#10B981",
+	good: "#10B981",
+};
+
+function getScoreColor(score: number) {
+	if (score <= 4) return "#F59E0B";
+	if (score <= 6) return "#F59E0B";
+	return "#10B981";
+}
+
+export default async function OGImage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+	const rows = await db
+		.select()
+		.from(submissions)
+		.where(eq(submissions.id, id))
+		.limit(1);
+
+	const submission = rows[0];
+
+	if (!submission) {
+		return new ImageResponse(
+			<div
+				style={{
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center",
+					width: "100%",
+					height: "100%",
+					backgroundColor: "#0A0A0A",
+					fontFamily: "monospace",
+					color: "#FAFAFA",
+					fontSize: 32,
+				}}
+			>
+				leetroast — not found
+			</div>,
+			{ ...size },
+		);
+	}
+
+	const verdictColor = VERDICT_COLORS[submission.verdict] ?? "#F59E0B";
+	const scoreColor = getScoreColor(submission.score);
+
 	return new ImageResponse(
 		<div
 			style={{
@@ -59,11 +112,11 @@ export default function OGImage() {
 					style={{
 						fontSize: 160,
 						fontWeight: 900,
-						color: "#F59E0B",
+						color: scoreColor,
 						lineHeight: 1,
 					}}
 				>
-					3.5
+					{submission.score.toFixed(1)}
 				</span>
 				<span
 					style={{
@@ -89,16 +142,16 @@ export default function OGImage() {
 						width: 12,
 						height: 12,
 						borderRadius: "50%",
-						backgroundColor: "#EF4444",
+						backgroundColor: verdictColor,
 					}}
 				/>
 				<span
 					style={{
 						fontSize: 20,
-						color: "#EF4444",
+						color: verdictColor,
 					}}
 				>
-					needs_serious_help
+					{submission.verdict}
 				</span>
 			</div>
 
@@ -108,7 +161,7 @@ export default function OGImage() {
 					color: "#4B5563",
 				}}
 			>
-				lang: javascript · 7 lines
+				lang: {submission.language} · {submission.lineCount} lines
 			</span>
 
 			<span
@@ -117,9 +170,10 @@ export default function OGImage() {
 					color: "#FAFAFA",
 					textAlign: "center",
 					lineHeight: 1.5,
+					maxWidth: 800,
 				}}
 			>
-				{'"this code was written during a power outage..."'}
+				{`"${submission.roastQuote}"`}
 			</span>
 		</div>,
 		{ ...size },

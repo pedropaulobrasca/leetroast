@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import type { BundledLanguage } from "shiki";
 import { CodeBlock } from "@/components/code-block";
 import { LeaderboardEntry } from "@/components/leaderboard-entry";

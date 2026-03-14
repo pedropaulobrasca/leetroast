@@ -3,12 +3,12 @@ import type { BundledLanguage } from "shiki";
 import { AnalysisCard } from "@/components/analysis-card";
 import type { BadgeVariant } from "@/components/badge";
 import { Badge } from "@/components/badge";
-import { Button } from "@/components/button";
 import { CodeBlock } from "@/components/code-block";
 import { DiffBlock } from "@/components/diff-block";
 import { NavBar } from "@/components/navbar";
 import { ScoreRing } from "@/components/score-ring";
 import { SectionTitle } from "@/components/section-title";
+import { ShareButton } from "@/components/share-button";
 import { HydrateClient, trpc } from "@/trpc/server";
 
 function severityToVariant(severity: string): BadgeVariant {
@@ -74,7 +74,7 @@ export default async function ResultsPage({
 								</span>
 							</div>
 							<div>
-								<Button variant="secondary" label="share_roast" />
+								<ShareButton />
 							</div>
 						</div>
 					</div>

@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { Button } from "@/components/button";
 import { LeaderboardTable } from "@/components/leaderboard-table";
@@ -69,7 +71,7 @@ export default async function Home() {
 							href="/leaderboard"
 							className="text-xs font-body text-text-tertiary text-center hover:text-text-secondary transition-colors"
 						>
-							{`showing top 3 of ${stats.totalSubmissions.toLocaleString()} · view full leaderboard >>`}
+							{`showing top ${entries.length} of ${stats.totalSubmissions.toLocaleString()} · view full leaderboard >>`}
 						</Link>
 					</div>
 
