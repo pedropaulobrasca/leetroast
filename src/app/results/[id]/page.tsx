@@ -53,7 +53,7 @@ export default async function ResultsPage({
 					<NavBar.Link href="/leaderboard">leaderboard</NavBar.Link>
 				</NavBar.Root>
 
-				<main className="flex flex-col gap-10 px-20 py-10 max-w-screen-xl mx-auto">
+				<main className="flex flex-col gap-10 px-20 py-10 max-w-7xl mx-auto">
 					<div className="flex items-center gap-12">
 						<ScoreRing score={submission.score} />
 						<div className="flex flex-col gap-4 flex-1">

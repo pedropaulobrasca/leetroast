@@ -18,7 +18,7 @@ export default async function LeaderboardPage() {
 					<NavBar.Link href="/leaderboard">leaderboard</NavBar.Link>
 				</NavBar.Root>
 
-				<main className="flex flex-col gap-10 px-20 py-10 max-w-screen-xl mx-auto">
+				<main className="flex flex-col gap-10 px-20 py-10 max-w-7xl mx-auto">
 					<div className="flex flex-col gap-4">
 						<div className="flex items-center gap-3">
 							<span className="text-3xl font-bold text-accent-green">
